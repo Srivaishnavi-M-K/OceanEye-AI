@@ -1,10 +1,12 @@
-import subprocess
-import imageio_ffmpeg
+
 import streamlit as st
 import cv2
 import os
 import tempfile
 import hashlib
+import subprocess
+import imageio_ffmpeg
+
 from PIL import Image
 from collections import Counter
 from io import BytesIO
@@ -44,10 +46,12 @@ if "video_result" not in st.session_state:
 
 @st.cache_resource
 def load_model():
+
     path = hf_hub_download(
         repo_id="FathomNet/trash-detector",
         filename="trash_mbari_09072023_640imgsz_50epochs_yolov8.pt"
     )
+
     return YOLO(path)
 
 
@@ -57,10 +61,13 @@ def assess_pollution(trash_count, mode=None, processed_frames=0):
 
     if trash_count == 0:
         return "No trash detected", trash_count
+
     elif trash_count <= 2:
         return "Low", trash_count
+
     elif trash_count <= 5:
         return "Moderate", trash_count
+
     else:
         return "High", trash_count
 
@@ -86,7 +93,9 @@ def show_detection_breakdown(class_counts):
     st.write("**Visual Detection Counts**")
 
     for name, count in class_counts.items():
+
         st.write(f"**{name} — {count} detection(s)**")
+
         st.progress(count / max_count)
 
 
@@ -119,8 +128,14 @@ def create_pdf_report(
     styles = getSampleStyleSheet()
     story = []
 
-    story.append(Paragraph("OceanEye AI", styles["Title"]))
-    story.append(Paragraph(title, styles["Heading2"]))
+    story.append(
+        Paragraph("OceanEye AI", styles["Title"])
+    )
+
+    story.append(
+        Paragraph(title, styles["Heading2"])
+    )
+
     story.append(Spacer(1, 12))
 
     details = [
@@ -146,19 +161,23 @@ def create_pdf_report(
     story.append(table)
     story.append(Spacer(1, 18))
 
-    story.append(Paragraph(
-        "Detection Breakdown",
-        styles["Heading2"]
-    ))
+    story.append(
+        Paragraph("Detection Breakdown", styles["Heading2"])
+    )
 
     if class_counts:
+
         rows = [["Detected class", "Count"]]
+
         rows.extend([
             [name, str(count)]
             for name, count in class_counts.items()
         ])
 
-        count_table = Table(rows, colWidths=[245, 245])
+        count_table = Table(
+            rows,
+            colWidths=[245, 245]
+        )
 
         count_table.setStyle(TableStyle([
             ("BACKGROUND", (0, 0), (-1, 0), colors.lightblue),
@@ -169,17 +188,24 @@ def create_pdf_report(
         story.append(count_table)
 
     else:
-        story.append(Paragraph(
-            "No objects were detected.",
-            styles["Normal"]
-        ))
+
+        story.append(
+            Paragraph(
+                "No objects were detected.",
+                styles["Normal"]
+            )
+        )
 
     if annotated_image:
+
         story.append(Spacer(1, 18))
-        story.append(Paragraph(
-            "Annotated Detection Image",
-            styles["Heading2"]
-        ))
+
+        story.append(
+            Paragraph(
+                "Annotated Detection Image",
+                styles["Heading2"]
+            )
+        )
 
         image_buffer = BytesIO(annotated_image)
 
@@ -194,23 +220,28 @@ def create_pdf_report(
 
     story.append(Spacer(1, 18))
 
-    story.append(Paragraph(
-        "Important note: The pollution assessment is a simple "
-        "AI-based screening indicator. It is not a scientifically "
-        "validated measurement of actual marine pollution or "
-        "environmental severity.",
-        styles["Italic"]
-    ))
+    story.append(
+        Paragraph(
+            "Important note: The pollution assessment is a simple "
+            "AI-based screening indicator. It is not a scientifically "
+            "validated measurement of actual marine pollution or "
+            "environmental severity.",
+            styles["Italic"]
+        )
+    )
 
     story.append(Spacer(1, 10))
 
-    story.append(Paragraph(
-        "Model acknowledgement: FathomNet / MBARI marine "
-        "trash detection model. OceanEye AI is an academic prototype.",
-        styles["Normal"]
-    ))
+    story.append(
+        Paragraph(
+            "Model acknowledgement: FathomNet / MBARI marine "
+            "trash detection model. OceanEye AI is an academic prototype.",
+            styles["Normal"]
+        )
+    )
 
     document.build(story)
+
     buffer.seek(0)
 
     return buffer.getvalue()
@@ -219,6 +250,7 @@ def create_pdf_report(
 # ---------------- HEADER ----------------
 
 st.title("🌊 OceanEye AI")
+
 st.subheader("AI-Powered Marine Trash Detection")
 
 st.write(
@@ -276,7 +308,6 @@ with tab1:
 
         image_key = f"{image_hash}_{confidence}"
 
-        # Run detection only if the image or confidence changes
         if (
             st.session_state.image_result is None
             or st.session_state.image_result["key"] != image_key
@@ -296,16 +327,20 @@ with tab1:
                 )[0]
 
                 detections = result.boxes
+
                 annotated = result.plot()[:, :, ::-1]
 
                 class_counts = Counter()
 
                 for box in detections:
+
                     class_id = int(box.cls[0])
                     class_name = model.names[class_id]
+
                     class_counts[class_name] += 1
 
                 total_detections = len(detections)
+
                 trash_count = class_counts.get("trash", 0)
 
                 assessment, _ = assess_pollution(
@@ -349,12 +384,12 @@ with tab1:
                     "pdf": pdf_bytes
                 }
 
-        # Display saved results after every rerun
         data = st.session_state.image_result
 
         col1, col2 = st.columns(2)
 
         with col1:
+
             st.image(
                 data["original"],
                 caption="Original Image",
@@ -362,6 +397,7 @@ with tab1:
             )
 
         with col2:
+
             st.image(
                 data["annotated"],
                 caption="OceanEye AI Detection",
@@ -369,6 +405,7 @@ with tab1:
             )
 
         st.divider()
+
         st.header("📊 Detection Analytics")
 
         metric1, metric2, metric3 = st.columns(3)
@@ -389,18 +426,29 @@ with tab1:
         )
 
         st.subheader("Detection Breakdown")
+
         show_detection_breakdown(data["class_counts"])
 
         st.divider()
+
         st.header("🌍 Marine Pollution Screening")
 
         if data["assessment"] == "No trash detected":
-            st.success("No marine trash was detected in this image.")
+
+            st.success(
+                "No marine trash was detected in this image."
+            )
+
         elif data["assessment"] == "Low":
+
             st.success("Low screening indicator")
+
         elif data["assessment"] == "Moderate":
+
             st.warning("Moderate screening indicator")
+
         else:
+
             st.error("High screening indicator")
 
         st.write(
@@ -414,6 +462,7 @@ with tab1:
         )
 
         st.divider()
+
         st.subheader("📥 Download Results")
 
         if data["image_download"]:
@@ -472,6 +521,7 @@ with tab2:
 
             input_path = None
             output_path = None
+            converted_path = None
             cap = None
             writer = None
 
@@ -491,11 +541,13 @@ with tab2:
                     ) as temp_input:
 
                         temp_input.write(video_bytes_original)
+
                         input_path = temp_input.name
 
                     cap = cv2.VideoCapture(input_path)
 
                     if not cap.isOpened():
+
                         raise RuntimeError(
                             "Could not open the uploaded video."
                         )
@@ -513,6 +565,7 @@ with tab2:
                     fps = fps if fps > 0 else 25
 
                     if width <= 0 or height <= 0:
+
                         raise RuntimeError(
                             "Invalid video dimensions."
                         )
@@ -523,6 +576,7 @@ with tab2:
                     )
 
                     output_path = output_file.name
+
                     output_file.close()
 
                     writer = cv2.VideoWriter(
@@ -533,6 +587,7 @@ with tab2:
                     )
 
                     if not writer.isOpened():
+
                         raise RuntimeError(
                             "Could not initialize video output."
                         )
@@ -541,10 +596,13 @@ with tab2:
                     processed = 0
 
                     counts = Counter()
+
                     unique_tracks = set()
+
                     untracked_detections = 0
 
                     progress = st.progress(0)
+
                     status = st.empty()
 
                     total = max(
@@ -575,6 +633,7 @@ with tab2:
                             for box in result.boxes:
 
                                 class_id = int(box.cls[0])
+
                                 class_name = model.names[class_id]
 
                                 counts[class_name] += 1
@@ -588,6 +647,7 @@ with tab2:
                                     )
 
                                 else:
+
                                     untracked_detections += 1
 
                             processed += 1
@@ -612,22 +672,68 @@ with tab2:
                     writer = None
 
                     progress.progress(1.0)
+
                     status.empty()
 
                     if not os.path.exists(output_path):
+
                         raise RuntimeError(
                             "Processed video was not generated."
                         )
 
-                    with open(output_path, "rb") as file:
+                    # -------------------------------------
+                    # CONVERT VIDEO TO H.264 MP4
+                    # -------------------------------------
+
+                    converted_path = output_path.replace(
+                        ".mp4",
+                        "_h264.mp4"
+                    )
+
+                    ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+
+                    subprocess.run(
+                        [
+                            ffmpeg_exe,
+                            "-y",
+                            "-i", output_path,
+                            "-c:v", "libx264",
+                            "-preset", "fast",
+                            "-crf", "23",
+                            "-pix_fmt", "yuv420p",
+                            "-movflags", "+faststart",
+                            "-an",
+                            converted_path
+                        ],
+                        check=True,
+                        capture_output=True
+                    )
+
+                    if (
+                        not os.path.exists(converted_path)
+                        or os.path.getsize(converted_path) == 0
+                    ):
+
+                        raise RuntimeError(
+                            "H.264 video conversion failed."
+                        )
+
+                    with open(converted_path, "rb") as file:
+
                         processed_video_bytes = file.read()
 
                     if not processed_video_bytes:
+
                         raise RuntimeError(
                             "Processed video is empty."
                         )
 
+                    # -------------------------------------
+                    # VIDEO ANALYTICS
+                    # -------------------------------------
+
                     total_detections = sum(counts.values())
+
                     trash_count = counts.get("trash", 0)
 
                     unique_counts = Counter(
@@ -636,12 +742,17 @@ with tab2:
                     )
 
                     unique_total = sum(unique_counts.values())
+
                     unique_trash = unique_counts.get("trash", 0)
 
                     assessment, _ = assess_pollution(
                         unique_trash,
                         "video"
                     )
+
+                    # -------------------------------------
+                    # PDF REPORT
+                    # -------------------------------------
 
                     pdf_bytes = create_pdf_report(
                         title="Video Detection Report",
@@ -661,7 +772,10 @@ with tab2:
                         )
                     )
 
-                    # Save EVERYTHING in session state
+                    # -------------------------------------
+                    # SAVE RESULTS IN SESSION STATE
+                    # -------------------------------------
+
                     st.session_state.video_result = {
                         "key": video_key,
                         "video": processed_video_bytes,
@@ -696,13 +810,22 @@ with tab2:
                 if writer is not None:
                     writer.release()
 
-                for path in [input_path, output_path]:
+                for path in [
+                    input_path,
+                    output_path,
+                    converted_path
+                ]:
 
                     if path and os.path.exists(path):
-                        os.remove(path)
 
-    # Display saved video results outside the button block
-    # This is the important part that prevents results disappearing.
+                        try:
+                            os.remove(path)
+                        except OSError:
+                            pass
+
+    # -------------------------------------
+    # DISPLAY SAVED VIDEO RESULTS
+    # -------------------------------------
 
     if (
         uploaded_video
@@ -716,7 +839,10 @@ with tab2:
 
         st.subheader("🎬 Processed Video")
 
-        st.video(data["video"])
+        st.video(
+            data["video"],
+            format="video/mp4"
+        )
 
         st.download_button(
             "⬇️ Download processed video",
@@ -727,6 +853,7 @@ with tab2:
         )
 
         st.divider()
+
         st.header("📊 Video Analytics")
 
         metric1, metric2, metric3, metric4 = st.columns(4)
@@ -788,17 +915,25 @@ with tab2:
         )
 
         st.divider()
+
         st.header("🌍 Marine Pollution Screening")
 
         if data["assessment"] == "No trash detected":
+
             st.success(
                 "No marine trash objects were tracked in the video."
             )
+
         elif data["assessment"] == "Low":
+
             st.success("Low screening indicator")
+
         elif data["assessment"] == "Moderate":
+
             st.warning("Moderate screening indicator")
+
         else:
+
             st.error("High screening indicator")
 
         st.write(
@@ -814,6 +949,7 @@ with tab2:
         )
 
         st.divider()
+
         st.subheader("📄 Download Video Report")
 
         st.download_button(

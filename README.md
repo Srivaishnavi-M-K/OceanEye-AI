@@ -1,154 +1,374 @@
-# 🌊 OceanEye AI
-### AI-Powered Marine Trash Detection and Video Analytics
+# \# 🌊 OceanEye AI
 
-OceanEye AI is a computer vision application designed to detect marine debris in underwater images and videos using a pretrained YOLOv8 deep learning model.
+# \### AI-Powered Marine Trash Detection
 
-The application provides visual detection, video analytics, unique-object tracking, pollution screening and downloadable analysis reports.
+# 
 
-## 🎯 Project Objectives
+# OceanEye AI is an academic computer vision prototype designed to detect possible marine trash in underwater images and videos using a pretrained YOLOv8 deep learning model.
 
-- Detect marine trash in underwater images and videos.
-- Visualize detected objects using bounding boxes and confidence scores.
-- Track unique objects across video frames.
-- Generate useful detection analytics.
-- Provide downloadable annotated results and PDF reports.
+# 
 
-## ✨ Features
+# The application combines object detection, video tracking, analytics, geographical mapping, explainability and scientific evaluation to support marine pollution screening.
 
-### 1. Image-Based Detection
-- Upload underwater images.
-- Detect marine trash and other supported marine classes.
-- Display annotated images with bounding boxes.
-- View detection counts and confidence scores.
-- Download annotated images and PDF reports.
+# 
 
-### 2. Video-Based Detection
-- Upload underwater videos.
-- Process selected video frames.
-- Detect marine objects in sampled frames.
-- Generate annotated video output.
-- Download processed videos and PDF reports.
+# \## ✨ Features
 
-### 3. Unique Object Tracking
-- Uses ByteTrack for object tracking across video frames.
-- Assigns tracking IDs to detected objects.
-- Estimates unique objects instead of simply counting repeated detections across frames.
-- Displays unique trash-object analytics.
+# 
 
-### 4. Video Analytics
-- Frames processed.
-- Frame-level detections.
-- Class-wise detection breakdown.
-- Estimated unique objects tracked.
-- Estimated unique trash objects.
+# \- \*\*Image Detection:\*\* Detect marine objects with bounding boxes, predicted labels and confidence scores.
 
-### 5. Pollution Screening
-Provides a simple heuristic screening indicator based on the number of estimated unique trash objects:
+# \- \*\*Video Detection:\*\* Analyse video frames and generate annotated video outputs.
 
-- 0: No trash detected
-- 1–2: Low
-- 3–5: Moderate
-- More than 5: High
+# \- \*\*Object Tracking:\*\* Uses ByteTrack to track objects across video frames and estimate unique objects.
 
-**Note:** These thresholds are illustrative and are not scientifically validated environmental pollution measurements.
+# \- \*\*Analytics Dashboard:\*\* Visualise detection statistics and analysis trends.
 
-### 6. PDF Reports
-Generate downloadable PDF reports containing analysis information, detection statistics, class-wise breakdown and relevant results.
+# \- \*\*Geographical Mapping:\*\* Explore locations using GPS coordinates, image metadata and map selection.
 
-## 🧠 Model Information
+# \- \*\*AI Assistant:\*\* Offline marine-science assistant with 200 curated questions across 10 categories.
 
-OceanEye AI uses a pretrained marine-trash detection model from FathomNet, developed with MBARI research contributions.
+# \- \*\*Explainability:\*\* Explore individual detection results and model predictions.
 
-- Architecture: YOLOv8x
-- Model: `trash_mbari_09072023_640imgsz_50epochs_yolov8.pt`
-- Model repository: [FathomNet Trash Detector](https://huggingface.co/FathomNet/trash-detector)
-- Model license: CC BY 4.0
+# \- \*\*Scientific Evaluation:\*\* Calculate binary classification metrics using user-provided ground truth.
 
-The model supports multiple marine object classes, including trash, fish, crab, eel, shark, jellyfish and other marine categories.
+# \- \*\*Analysis History:\*\* Review previous analyses and export reports.
 
-## 🛠️ Technology Stack
+# \- \*\*PDF and CSV Reports:\*\* Download analysis results and reports.
 
-- Python
-- Streamlit
-- YOLOv8 (Ultralytics)
-- ByteTrack
-- OpenCV
-- PyTorch
-- Hugging Face Hub
-- NumPy
-- Pandas
-- Pillow
-- ReportLab
+# 
 
-## ⚙️ Installation and Execution
+# \## 🧠 Model Information
 
-Clone the repository:
+# 
 
-```bash
-git clone https://github.com/Srivaishnavi-M-K/OceanEye-AI.git
-cd OceanEye-AI
-```
+# OceanEye AI uses the pretrained \*\*FathomNet Trash Detector\*\*.
 
-Install dependencies:
+# 
 
-```bash
-pip install -r requirements.txt
-```
+# \- Architecture: YOLOv8x
 
-Run the application:
+# \- Model: `trash\_mbari\_09072023\_640imgsz\_50epochs\_yolov8.pt`
 
-```bash
-streamlit run app.py
-```
+# \- Model repository: \[FathomNet Trash Detector](https://huggingface.co/FathomNet/trash-detector)
 
-The pretrained model is downloaded from Hugging Face when the application initializes.
+# \- Model hosting: Hugging Face Hub
 
-## 📊 Project Outcomes
+# \- Attribution: FathomNet and MBARI researchers
 
-OceanEye AI demonstrates an integrated image and video analysis workflow for marine debris detection.
+# \- Model license recorded in project metadata: CC BY 4.0
 
-The prototype includes:
-- Image and video detection.
-- Bounding-box visualization.
-- ByteTrack-based object tracking.
-- Unique-object analytics.
-- Heuristic pollution screening.
-- Downloadable annotated outputs and PDF reports.
+# 
 
-Initial functional testing demonstrated tracking of one trash object across a 50-frame test video. This is a prototype test, not a comprehensive model accuracy evaluation.
+# The pretrained model weights are downloaded when required and are not included in this GitHub source package.
 
-## ⚠️ Limitations
+# 
 
-- Detection performance depends on image quality, lighting, visibility and model training data.
-- The model identifies a general trash category and does not guarantee detailed plastic-type classification.
-- Unique-object tracking provides estimates and may be affected by occlusion or missed detections.
-- Pollution screening thresholds are illustrative and not scientifically validated.
-- Model inference currently uses CPU execution in the application.
+# \## 🎥 Video Tracking
 
-## 🔮 Future Enhancements
+# 
 
-- Evaluate detection performance using labelled datasets and standard metrics.
-- Improve tracking under occlusion and challenging underwater conditions.
-- Add detection history and CSV export.
-- Explore explainability techniques such as Grad-CAM where appropriate.
-- Integrate location metadata and pollution hotspot visualization.
-- Explore real-time underwater camera integration.
-- Develop and validate a dedicated pollution-level classification model.
+# OceanEye AI integrates ByteTrack for object tracking across video frames.
 
-## 📜 Third-Party Acknowledgements
+# 
 
-OceanEye AI uses third-party models and open-source software. Please refer to [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for acknowledgements and licensing information.
+# It provides:
 
-## 👩‍💻 Project Team
+# \- Object tracking IDs.
 
-**Students**
-- Srivaishnavi M K
-- Srigouri Kondavadhani Srinath
+# \- Frame-level detection statistics.
 
-**Project Mentor:** Vishwas
+# \- Estimated unique objects.
 
-**Institution:** K S Institute of Technology
+# \- Estimated unique trash objects.
 
----
+# 
 
-*OceanEye AI – Using AI to support cleaner and healthier oceans.* 🌊
+# Tracking results are estimates and may be affected by occlusion or missed detections.
+
+# 
+
+# \## 🛠️ Technology Stack
+
+# 
+
+# | Technology | Purpose |
+
+# |---|---|
+
+# | Python | Application development |
+
+# | Streamlit | Web application |
+
+# | YOLOv8 | Object detection |
+
+# | ByteTrack | Object tracking |
+
+# | PyTorch | Deep learning |
+
+# | Hugging Face Hub | Model access |
+
+# | OpenCV | Image and video processing |
+
+# | NumPy and Pandas | Data processing |
+
+# | Plotly | Data visualisation |
+
+# | SQLite | Local data persistence |
+
+# | ReportLab | PDF generation |
+
+# 
+
+# \## 🎨 Application Theme
+
+# 
+
+# OceanEye AI uses a light interface with:
+
+# \- White background.
+
+# \- Light blue secondary sections.
+
+# \- Ocean-blue primary accents.
+
+# \- Dark navy text.
+
+# 
+
+# The theme is configured through `.streamlit/config.toml`.
+
+# 
+
+# \## ⚙️ Installation and Execution
+
+# 
+
+# Clone the repository:
+
+# 
+
+# ```bash
+
+# git clone https://github.com/Srivaishnavi-M-K/OceanEye-AI.git
+
+# cd OceanEye-AI
+
+# ```
+
+# 
+
+# Install dependencies:
+
+# 
+
+# ```bash
+
+# pip install -r requirements.txt
+
+# ```
+
+# 
+
+# Run the application:
+
+# 
+
+# ```bash
+
+# streamlit run app.py
+
+# ```
+
+# 
+
+# FFmpeg is recommended for browser-compatible video conversion.
+
+# 
+
+# \## 🔐 API Configuration
+
+# 
+
+# The offline AI assistant works without an API key or paid API credits.
+
+# 
+
+# The current optional API assistant configuration uses `OPENAI\_API\_KEY`, when configured and supported by the application.
+
+# 
+
+# API keys must be stored securely using environment variables or Streamlit secrets. Never upload actual API keys, `.env` files or `secrets.toml` containing credentials to GitHub.
+
+# 
+
+# \## 📁 Project Structure
+
+# 
+
+# ```text
+
+# OceanEye-AI/
+
+# ├── app.py
+
+# ├── requirements.txt
+
+# ├── README.md
+
+# ├── THIRD\_PARTY\_NOTICES.md
+
+# ├── .gitignore
+
+# ├── packages.txt
+
+# ├── runtime.txt
+
+# │
+
+# ├── .streamlit/
+
+# │   ├── config.toml
+
+# │   └── secrets.toml.example
+
+# │
+
+# ├── config/
+
+# │   ├── \_\_init\_\_.py
+
+# │   └── model\_config.py
+
+# │
+
+# ├── data/
+
+# │   └── .gitkeep
+
+# │
+
+# ├── models/
+
+# │   └── README.md
+
+# │
+
+# └── modules/
+
+# &#x20;   ├── \_\_init\_\_.py
+
+# &#x20;   ├── ai\_assistant.py
+
+# &#x20;   ├── analytics.py
+
+# &#x20;   ├── confidence.py
+
+# &#x20;   ├── database.py
+
+# &#x20;   ├── evaluation.py
+
+# &#x20;   ├── explainability.py
+
+# &#x20;   ├── exports.py
+
+# &#x20;   ├── history.py
+
+# &#x20;   ├── image\_detection.py
+
+# &#x20;   ├── mapping.py
+
+# &#x20;   ├── model\_loader.py
+
+# &#x20;   ├── ocean\_knowledge\_base.py
+
+# &#x20;   └── video\_detection.py
+
+# ```
+
+# 
+
+# \## ⚠️ Scientific Limitations
+
+# 
+
+# OceanEye AI is an academic prototype.
+
+# 
+
+# \- Model predictions are not verified environmental observations.
+
+# \- Confidence scores are not accuracy scores.
+
+# \- Pollution screening thresholds are heuristic and are not scientifically validated pollution measurements.
+
+# \- Object tracking may lose or reassign tracking IDs.
+
+# \- Geographic results depend on the accuracy of supplied coordinates or metadata.
+
+# \- Scientific evaluation requires independent, human-verified labels.
+
+# \- The current evaluation page calculates binary-label metrics and does not calculate detection mAP.
+
+# 
+
+# \## 🔮 Future Enhancements
+
+# 
+
+# \- Multi-image batch detection.
+
+# \- Custom labels for individual detections.
+
+# \- Improved geographical pollution analysis.
+
+# \- Enhanced explainability.
+
+# \- Improved tracking under challenging underwater conditions.
+
+# \- Expanded AI assistant capabilities.
+
+# \- Further scientific validation using labelled datasets.
+
+# 
+
+# \## 📜 Third-Party Acknowledgements
+
+# 
+
+# OceanEye AI uses third-party machine learning models and open-source software.
+
+# 
+
+# Please refer to \[THIRD\_PARTY\_NOTICES.md](THIRD\_PARTY\_NOTICES.md) for acknowledgements and licensing information.
+
+# 
+
+# \## 👩‍💻 Project Team
+
+# 
+
+# \*\*Students\*\*
+
+# \- Srivaishnavi M K
+
+# \- Srigouri Kondavadhani Srinath
+
+# 
+
+# \*\*Project Mentor:\*\* Vishwas
+
+# 
+
+# \*\*Institution:\*\* K S Institute of Technology
+
+# 
+
+# \---
+
+# 
+
+# \*OceanEye AI — Using AI to support cleaner and healthier oceans. 🌊\*
+
+
+

@@ -1,4 +1,4 @@
-imageio-ffmpeg
+
 streamlit
 ultralytics
 huggingface_hub
@@ -7,4 +7,10 @@ pillow
 numpy
 pandas
 reportlab
+plotly
 lap
+openai
+geopy
+streamlit-geolocation
+folium
+streamlit-folium

@@ -1455,7 +1455,6 @@ elif page == "Geographical Mapping":
 
             # This installed package version accepts no arguments.
             gps_data = streamlit_geolocation()
-            st.write("GPS component output:", gps_data)
 
             if gps_data and gps_data.get("latitude") is not None:
 
